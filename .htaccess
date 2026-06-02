@@ -1,0 +1,40 @@
+Options -Indexes
+
+# Deny access to config files
+<FilesMatch "\.(sql|md|log|env)$">
+    Order allow,deny
+    Deny from all
+</FilesMatch>
+
+# Protect uploads directory - no PHP execution
+<IfModule mod_rewrite.c>
+    RewriteEngine On
+
+    # Block PHP execution in uploads
+    RewriteRule ^uploads/.*\.php$ - [F,L]
+
+    # Block direct access to includes/config/ajax from outside
+    RewriteRule ^includes/.*$ - [F,L]
+    RewriteRule ^config/.*$ - [F,L]
+
+    # Optional: force trailing slash removal
+    RewriteCond %{REQUEST_FILENAME} !-d
+    RewriteCond %{REQUEST_URI} /+$
+    RewriteRule (.*)/ $1 [R=301,L]
+</IfModule>
+
+# Security headers
+<IfModule mod_headers.c>
+    Header always set X-Content-Type-Options "nosniff"
+    Header always set X-Frame-Options "SAMEORIGIN"
+    Header always set X-XSS-Protection "1; mode=block"
+    Header always set Referrer-Policy "strict-origin-when-cross-origin"
+</IfModule>
+
+# PHP settings
+<IfModule mod_php.c>
+    php_value upload_max_filesize 10M
+    php_value post_max_size 12M
+    php_value memory_limit 128M
+    php_value max_execution_time 60
+</IfModule>
