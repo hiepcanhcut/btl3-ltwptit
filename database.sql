@@ -31,6 +31,7 @@ CREATE TABLE categories (
     parent_id INT DEFAULT NULL,
     name VARCHAR(150) NOT NULL,
     slug VARCHAR(200) NOT NULL UNIQUE,
+    image VARCHAR(255) DEFAULT NULL,
     description TEXT,
     sort_order INT NOT NULL DEFAULT 0,
     is_active TINYINT(1) NOT NULL DEFAULT 1,
@@ -43,7 +44,9 @@ CREATE TABLE brands (
     id INT NOT NULL AUTO_INCREMENT,
     name VARCHAR(150) NOT NULL,
     slug VARCHAR(200) NOT NULL UNIQUE,
+    logo VARCHAR(255) DEFAULT NULL,
     description TEXT,
+    website VARCHAR(255) DEFAULT NULL,
     is_active TINYINT(1) NOT NULL DEFAULT 1,
     created_at TIMESTAMP NOT NULL DEFAULT CURRENT_TIMESTAMP,
     PRIMARY KEY (id)

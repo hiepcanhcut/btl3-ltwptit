@@ -7,9 +7,6 @@ $db = db();
 $db->query("DELETE FROM products WHERE id > 0");
 $db->query("DELETE FROM categories WHERE id > 0");
 $db->query("DELETE FROM brands WHERE id > 0");
-$db->query("DELETE FROM warehouses WHERE id > 0");
-$db->query("DELETE FROM promotions WHERE id > 0");
-$db->query("DELETE FROM combos WHERE id > 0");
 
 $categories = [
     ["name" => "Điện thoại", "description" => "Các mẫu điện thoại thông minh"],
@@ -35,16 +32,6 @@ $brands = [
 
 foreach ($brands as $brand) {
     $db->query("INSERT INTO brands (name, description, created_at) VALUES ('{$brand["name"]}', '{$brand["description"]}', NOW())");
-}
-
-$warehouses = [
-    ["name" => "Kho Hà Nội", "address" => "123 Đường ABC, Hà Nội", "is_active" => 1],
-    ["name" => "Kho TP.HCM", "address" => "456 Đường XYZ, TP.HCM", "is_active" => 1],
-    ["name" => "Kho Đà Nẵng", "address" => "789 Đường DEF, Đà Nẵng", "is_active" => 1]
-];
-
-foreach ($warehouses as $wh) {
-    $db->query("INSERT INTO warehouses (name, address, is_active, created_at) VALUES ('{$wh["name"]}', '{$wh["address"]}', {$wh["is_active"]}, NOW())");
 }
 
 $products = [
@@ -204,68 +191,6 @@ foreach ($products as $prod) {
     $db->query("INSERT INTO products (name, description, price, category_id, brand_id, stock_quantity, status, image, created_at) VALUES (
         '{$prod["name"]}', '{$prod["description"]}', {$prod["price"]}, {$prod["category_id"]}, {$prod["brand_id"]}, {$prod["stock_quantity"]}, '{$prod["status"]}', '{$prod["image"]}', NOW()
     )");
-}
-
-$promotions = [
-    [
-        "name" => "Khuyến mãi mùa hè",
-        "description" => "Giảm giá 20% cho tất cả laptop",
-        "discount_type" => "percentage",
-        "discount_value" => 20,
-        "start_date" => "2024-06-01",
-        "end_date" => "2024-08-31",
-        "is_active" => 1,
-        "category_id" => 2
-    ],
-    [
-        "name" => "Flash Sale Điện thoại",
-        "description" => "Giảm 5 triệu cho điện thoại Samsung",
-        "discount_type" => "fixed",
-        "discount_value" => 5000000,
-        "start_date" => "2024-05-01",
-        "end_date" => "2024-05-31",
-        "is_active" => 1,
-        "brand_id" => 1
-    ]
-];
-
-foreach ($promotions as $promo) {
-    $query =
-        "INSERT INTO promotions (name, description, discount_type, discount_value, start_date, end_date, is_active, category_id, brand_id, created_at) VALUES (
-        '{$promo["name"]}', '{$promo["description"]}', '{$promo["discount_type"]}', {$promo["discount_value"]}, '{$promo["start_date"]}', '{$promo["end_date"]}', {$promo["is_active"]}, " .
-        (isset($promo["category_id"]) ? $promo["category_id"] : "NULL") .
-        ", " .
-        (isset($promo["brand_id"]) ? $promo["brand_id"] : "NULL") .
-        ", NOW()
-    )";
-    $db->query($query);
-}
-
-$combos = [
-    [
-        "name" => "Combo Gaming Essentials",
-        "description" => "Chuột + Bàn phím Logitech",
-        "products" => [8, 11],
-        "discount_percentage" => 15,
-        "is_active" => 1
-    ],
-    [
-        "name" => "Apple Ecosystem",
-        "description" => "iPhone + AirPods + Apple Watch",
-        "products" => [1, 6, 12],
-        "discount_percentage" => 10,
-        "is_active" => 1
-    ]
-];
-
-foreach ($combos as $combo) {
-    $db->query("INSERT INTO combos (name, description, discount_percentage, is_active, created_at) VALUES (
-        '{$combo["name"]}', '{$combo["description"]}', {$combo["discount_percentage"]}, {$combo["is_active"]}, NOW()
-    )");
-    $combo_id = $db->insert_id;
-    foreach ($combo["products"] as $prod_id) {
-        $db->query("INSERT INTO combo_products (combo_id, product_id) VALUES ($combo_id, $prod_id)");
-    }
 }
 
 echo "Dữ liệu mẫu đã được thêm thành công!";
