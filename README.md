@@ -169,7 +169,6 @@ nếu mà chạy bằng xampp thì thêm đoạn này vào C:\xampp\apache\conf\
 ở file vhost bằng cái này:
 
 <VirtualHost *:80>
-    # Trỏ thẳng vào thư mục gốc của dự án
     DocumentRoot "C:/xampp/htdocs/admin_panel"
     ServerName admin_panel.test
     
@@ -179,7 +178,6 @@ nếu mà chạy bằng xampp thì thêm đoạn này vào C:\xampp\apache\conf\
     </Directory>
 </VirtualHost>
 
-# Giữ lại cấu hình cho localhost để không bị lỗi các dự án khác
 <VirtualHost *:80>
     DocumentRoot "C:/xampp/htdocs"
     ServerName localhost
