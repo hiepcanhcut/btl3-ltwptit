@@ -93,17 +93,36 @@ INSERT INTO users (role_id, full_name, username, email, password) VALUES
 (1, 'Siêu Quản Trị', 'superadmin', 'super@admin.com', '$2y$10$92IXUNpkjO0rOQ5byMi.Ye4oKoEa3Ro9llC/.og/at2.uheWG/igi'),
 (2, 'Quản Trị Viên', 'admin', 'admin@admin.com', '$2y$10$92IXUNpkjO0rOQ5byMi.Ye4oKoEa3Ro9llC/.og/at2.uheWG/igi');
 
-INSERT INTO categories (name, slug) VALUES
-('Điện tử', 'dien-tu'),
-('Thời trang', 'thoi-trang');
+INSERT INTO categories (name, slug, description) VALUES
+('Điện thoại', 'dien-thoai', 'Các mẫu điện thoại thông minh'),
+('Laptop', 'laptop', 'Máy tính xách tay'),
+('Tablet', 'tablet', 'Máy tính bảng'),
+('Phụ kiện', 'phu-kien', 'Phụ kiện công nghệ'),
+('Âm thanh', 'am-thanh', 'Tai nghe, loa'),
+('Gaming', 'gaming', 'Thiết bị gaming');
 
-INSERT INTO brands (name, slug) VALUES
-('Apple', 'apple'),
-('Samsung', 'samsung'),
-('Dell', 'dell'),
-('Sony', 'sony');
+INSERT INTO brands (name, slug, description) VALUES
+('Samsung', 'samsung', 'Hãng điện tử Hàn Quốc'),
+('Apple', 'apple', 'Hãng công nghệ Mỹ'),
+('Dell', 'dell', 'Hãng máy tính Mỹ'),
+('Sony', 'sony', 'Hãng điện tử Nhật'),
+('Logitech', 'logitech', 'Hãng phụ kiện'),
+('Razer', 'razer', 'Hãng gaming');
 
-INSERT INTO products (category_id, brand_id, created_by, name, slug, sku, price, original_price, cost_price, stock_quantity, unit, status, is_featured) VALUES
-(1, 1, 1, 'iPhone 15 Pro Max', 'iphone-15-pro-max', 'IPH15PM', 34990000, 36990000, 30000000, 50, 'cái', 'active', 1),
-(1, 2, 1, 'Samsung Galaxy S24 Ultra', 'samsung-galaxy-s24-ultra', 'SAM-S24U', 29990000, 31990000, 25000000, 35, 'cái', 'active', 1);
+INSERT INTO products (category_id, brand_id, created_by, name, slug, description, price, stock_quantity, status, thumbnail) VALUES
+(1, 2, 1, 'iPhone 15 Pro', 'iphone-15-pro', 'Điện thoại flagship của Apple với camera tiên tiến', 29990000, 50, 'active', 'iphone15pro.jpg'),
+(1, 1, 1, 'Samsung Galaxy S24', 'samsung-galaxy-s24', 'Điện thoại Android cao cấp với màn hình AMOLED', 24990000, 40, 'active', 'galaxys24.jpg'),
+(2, 2, 1, 'MacBook Air M3', 'macbook-air-m3', 'Laptop siêu mỏng với chip M3', 35990000, 25, 'active', 'macbookairm3.jpg'),
+(2, 3, 1, 'Dell XPS 13', 'dell-xps-13', 'Laptop doanh nhân với thiết kế tinh tế', 32990000, 30, 'active', 'dellxps13.jpg'),
+(3, 2, 1, 'iPad Pro 12.9"', 'ipad-pro-12-9', 'Máy tính bảng chuyên nghiệp với Apple Pencil', 39990000, 20, 'active', 'ipadpro.jpg'),
+(5, 2, 1, 'AirPods Pro', 'airpods-pro', 'Tai nghe không dây với chống ồn chủ động', 5990000, 100, 'active', 'airpodspro.jpg'),
+(5, 4, 1, 'Sony WH-1000XM5', 'sony-wh-1000xm5', 'Tai nghe over-ear với chống ồn hàng đầu', 8990000, 60, 'active', 'sonywh1000xm5.jpg'),
+(4, 5, 1, 'Logitech MX Master 3S', 'logitech-mx-master-3s', 'Chuột không dây cao cấp cho văn phòng', 2490000, 80, 'active', 'logitechmxmaster.jpg'),
+(6, 6, 1, 'Razer DeathAdder V3', 'razer-deathadder-v3', 'Chuột gaming với cảm biến quang học chính xác', 1990000, 70, 'active', 'razerdeathadder.jpg'),
+(3, 1, 1, 'Samsung Galaxy Tab S9', 'samsung-galaxy-tab-s9', 'Tablet Android với màn hình lớn và S Pen', 18990000, 35, 'active', 'galaxytabs9.jpg'),
+(6, 5, 1, 'Logitech G915 TKL', 'logitech-g915-tkl', 'Bàn phím cơ gaming không dây', 4990000, 45, 'active', 'logitechg915.jpg'),
+(4, 2, 1, 'Apple Watch Series 9', 'apple-watch-series-9', 'Đồng hồ thông minh với sức khỏe và thể dục', 12990000, 55, 'active', 'applewatch9.jpg'),
+(6, 4, 1, 'Sony PlayStation 5', 'sony-playstation-5', 'Máy chơi game thế hệ mới', 15990000, 15, 'pending', 'ps5.jpg'),
+(4, 1, 1, 'Samsung 55" QLED TV', 'samsung-55-qled-tv', 'Smart TV với chất lượng hình ảnh tuyệt vời', 29990000, 10, 'active', 'samsungqledtv.jpg'),
+(6, 3, 1, 'Dell Alienware m16', 'dell-alienware-m16', 'Laptop gaming cao cấp', 49990000, 8, 'active', 'alienwarem16.jpg');
 
