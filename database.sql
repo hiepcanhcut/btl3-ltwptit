@@ -94,7 +94,7 @@ INSERT INTO users (role_id, full_name, username, email, password) VALUES
 (2, 'Quản Trị Viên', 'admin', 'admin@admin.com', '$2y$10$92IXUNpkjO0rOQ5byMi.Ye4oKoEa3Ro9llC/.og/at2.uheWG/igi');
 
 INSERT INTO categories (name, slug) VALUES
-('Điện tử', 'dien-tu'),combo_items
+('Điện tử', 'dien-tu'),
 ('Thời trang', 'thoi-trang');
 
 INSERT INTO brands (name, slug) VALUES
