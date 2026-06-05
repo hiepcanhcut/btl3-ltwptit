@@ -165,3 +165,22 @@ Mở trình duyệt và truy cập:
 
 ---
 
+nếu mà chạy bằng xampp thì thêm đoạn này vào C:\xampp\apache\conf\extra
+ở file vhost bằng cái này:
+
+<VirtualHost *:80>
+    # Trỏ thẳng vào thư mục gốc của dự án
+    DocumentRoot "C:/xampp/htdocs/admin_panel"
+    ServerName admin_panel.test
+    
+    <Directory "C:/xampp/htdocs/admin_panel">
+        AllowOverride All
+        Require all granted
+    </Directory>
+</VirtualHost>
+
+# Giữ lại cấu hình cho localhost để không bị lỗi các dự án khác
+<VirtualHost *:80>
+    DocumentRoot "C:/xampp/htdocs"
+    ServerName localhost
+</VirtualHost>
