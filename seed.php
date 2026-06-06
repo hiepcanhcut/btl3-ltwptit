@@ -18,7 +18,8 @@ $categories = [
 ];
 
 foreach ($categories as $cat) {
-    $db->query("INSERT INTO categories (name, description, created_at) VALUES ('{$cat["name"]}', '{$cat["description"]}', NOW())");
+    $slug = strtolower(trim(preg_replace('/[^A-Za-z0-9-]+/', '-', $cat["name"]), '-'));
+    $db->query("INSERT INTO categories (name, slug, description, created_at) VALUES ('{$cat["name"]}', '{$slug}', '{$cat["description"]}', NOW())");
 }
 
 $brands = [
@@ -31,7 +32,8 @@ $brands = [
 ];
 
 foreach ($brands as $brand) {
-    $db->query("INSERT INTO brands (name, description, created_at) VALUES ('{$brand["name"]}', '{$brand["description"]}', NOW())");
+    $slug = strtolower(trim(preg_replace('/[^A-Za-z0-9-]+/', '-', $brand["name"]), '-'));
+    $db->query("INSERT INTO brands (name, slug, description, created_at) VALUES ('{$brand["name"]}', '{$slug}', '{$brand["description"]}', NOW())");
 }
 
 $products = [
@@ -188,8 +190,10 @@ $products = [
 ];
 
 foreach ($products as $prod) {
-    $db->query("INSERT INTO products (name, description, price, category_id, brand_id, stock_quantity, status, image, created_at) VALUES (
-        '{$prod["name"]}', '{$prod["description"]}', {$prod["price"]}, {$prod["category_id"]}, {$prod["brand_id"]}, {$prod["stock_quantity"]}, '{$prod["status"]}', '{$prod["image"]}', NOW()
+    // Generate slug from name
+    $slug = strtolower(trim(preg_replace('/[^A-Za-z0-9-]+/', '-', $prod["name"]), '-'));
+    $db->query("INSERT INTO products (name, slug, description, price, category_id, brand_id, created_by, stock_quantity, status, thumbnail, created_at) VALUES (
+        '{$prod["name"]}', '{$slug}', '{$prod["description"]}', {$prod["price"]}, {$prod["category_id"]}, {$prod["brand_id"]}, 1, {$prod["stock_quantity"]}, '{$prod["status"]}', '{$prod["image"]}', NOW()
     )");
 }
 

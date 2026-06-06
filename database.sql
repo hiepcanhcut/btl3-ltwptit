@@ -85,20 +85,20 @@ CREATE TABLE products (
 ) ENGINE=InnoDB;
 
 INSERT INTO roles (name, display_name, permissions) VALUES
-('superadmin', 'Siêu quản trị', '{"all":true}'),
-('admin', 'Quản trị viên', '{"products":true,"users":true,"categories":true,"brands":true,"logs":true}'),
+('superadmin', 'Sieu quan tri', '{"all":true}'),
+('admin', 'Quan tri vien', '{"products":true,"users":true,"categories":true,"brands":true,"logs":true}'),
 ('viewer', 'Người xem', '{"products":{"view":true}}');
 
 INSERT INTO users (role_id, full_name, username, email, password) VALUES
-(1, 'Siêu Quản Trị', 'superadmin', 'super@admin.com', '$2y$10$92IXUNpkjO0rOQ5byMi.Ye4oKoEa3Ro9llC/.og/at2.uheWG/igi'),
-(2, 'Quản Trị Viên', 'admin', 'admin@admin.com', '$2y$10$92IXUNpkjO0rOQ5byMi.Ye4oKoEa3Ro9llC/.og/at2.uheWG/igi');
+(1, 'Sieu quan tri', 'superadmin', 'super@admin.com', '$2y$10$92IXUNpkjO0rOQ5byMi.Ye4oKoEa3Ro9llC/.og/at2.uheWG/igi'),
+(2, 'Quan tri vien', 'admin', 'admin@admin.com', '$2y$10$92IXUNpkjO0rOQ5byMi.Ye4oKoEa3Ro9llC/.og/at2.uheWG/igi');
 
 INSERT INTO categories (name, slug, description) VALUES
-('Điện thoại', 'dien-thoai', 'Các mẫu điện thoại thông minh'),
+('Dien thoai', 'dien-thoai', 'Các mẫu điện thoại thông minh'),
 ('Laptop', 'laptop', 'Máy tính xách tay'),
 ('Tablet', 'tablet', 'Máy tính bảng'),
-('Phụ kiện', 'phu-kien', 'Phụ kiện công nghệ'),
-('Âm thanh', 'am-thanh', 'Tai nghe, loa'),
+('Phu kien', 'phu-kien', 'Phụ kiện công nghệ'),
+('Am thanh', 'am-thanh', 'Tai nghe, loa'),
 ('Gaming', 'gaming', 'Thiết bị gaming');
 
 INSERT INTO brands (name, slug, description) VALUES
